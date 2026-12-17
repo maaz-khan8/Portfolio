@@ -1,35 +1,34 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import ProjectsSection from './components/ProjectsSection';
-import FYPSection from './components/FYPSection';
-import SkillsSection from './components/SkillsSection';
-import ExperienceSection from './components/ExperienceSection';
-import ContactSection from './components/ContactSection';
+import Nav from './components/Nav';
+import CommandMenu from './components/CommandMenu';
+import useSpotlight from './components/useSpotlight';
+import Hero from './components/Hero';
+import Experience from './components/Experience';
+import Work from './components/Work';
+import Skills from './components/Skills';
+import About from './components/About';
+import Contact from './components/Contact';
 
-const App = () => (
+const App = () => {
+  useSpotlight();
+  return (
   <ThemeProvider>
-    <Helmet>
-      <title>Maaz Khan — Software Engineer</title>
-      <meta
-        name="description"
-        content="Maaz Khan — Computer Science student at FAST-NUCES, Karachi. Software Engineer specialising in Web Development, AI, and Data Science."
-      />
-    </Helmet>
-    <Navbar />
-    <main>
-      <HeroSection />
-      <AboutSection />
-      <ProjectsSection />
-      <FYPSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <ContactSection />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <Nav />
+      <CommandMenu />
+      <main>
+        <Hero />
+        <Experience />
+        <Work />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+    </MotionConfig>
   </ThemeProvider>
-);
+  );
+};
 
 export default App;
